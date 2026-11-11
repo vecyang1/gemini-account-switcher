@@ -18,7 +18,7 @@ This toolkit includes a lightweight zsh wrapper that:
 
 ### 2. Multi-Account Switcher (Git-Backed)
 Switch between different Google accounts safely without ever losing your OAuth tokens.
-- **Git Versioned**: Every time you save or switch accounts, it automatically commits your `oauth_creds.json` and `google_accounts.json` to a local, isolated git repository (`$HOME/.gemini/accounts/.git`). 
+- **Git Versioned**: Every time you save or switch accounts, it automatically commits your `oauth_creds.json` and `google_accounts.json` to a local, isolated git repository (`internal-docs`). 
 - **Absolute Data Safety**: If a token gets corrupted, you can easily use standard `git log` and `git checkout` to recover your last working session.
 - **Native Parsing**: Uses `jq` to reliably read your currently active email.
 - **Visual Feedback**: The `ls` command shows all saved accounts and highlights the actively used one.
@@ -28,14 +28,14 @@ Switch between different Google accounts safely without ever losing your OAuth t
 ### Step 1: Install the Account Switcher Script
 1. Create a scripts directory if you don't have one:
 ```bash
-mkdir -p $HOME/.gemini/scripts
+mkdir -p internal-docs
 ```
 
 2. Download the `gemini-switch.sh` script to that directory and make it executable:
 ```bash
-curl -O https://raw.githubusercontent.com/vecyang1/gemini-account-switcher/main/gemini-switch.sh
-mv gemini-switch.sh $HOME/.gemini/scripts/
-chmod +x $HOME/.gemini/scripts/gemini-switch.sh
+curl -O https://raw.githubusercontent.com/vecyang1/26.03.16 26.03.16 gemini-account-switcher/main/gemini-switch.sh
+mv gemini-switch.sh internal-docs/
+chmod +x internal-docs
 ```
 
 ### Step 2: Configure your `~/.zshrc` (or `~/.bashrc`)
@@ -104,7 +104,16 @@ gs history
 ```
 
 ## How It Works
-The switcher script maps the global `$HOME/.gemini/oauth_creds.json` and `google_accounts.json` target files into isolated folders under `$HOME/.gemini/accounts/<email>/`. Whenever you switch, it synchronizes these files and performs a `git add . && git commit` to construct an immutable backup history of your credentials. 
+The switcher script maps the global `internal-docs` and `google_accounts.json` target files into isolated folders under `internal-docs/<email>/`. Whenever you switch, it synchronizes these files and performs a `git add . && git commit` to construct an immutable backup history of your credentials.
+
+## Agentic Usage and Distributed Contribution
+
+> Agent接入后可自行推理, 也可以完善和提交回改进。
+
+AI coding agents can autonomously reason over this repository and are welcomed to submit improvements back upstream.
+
+- **Autonomous Reasoning**: Agents can inspect CLI flags, JSON schemas, and test contracts to reason and execute workflows without manual intervention.
+- **Distributed Contribution**: When your agent fixes an edge case, adds an adapter, or improves a workflow in real-world usage, ask your agent to run the test suite and submit a Pull Request via `gh pr create`.
 
 ## License
 MIT License
